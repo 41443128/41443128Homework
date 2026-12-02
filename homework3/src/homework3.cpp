@@ -263,10 +263,10 @@ int main() {
     Polynomial A;
     Polynomial B;
 
-    cout << "輸入多項式 A: ";
+    cout << "多項式 A: ";
     cin >> A;
 
-    cout << "輸入多項式 B: ";
+    cout << "多項式 B: ";
     cin >> B;
 
     cout << '\n';
