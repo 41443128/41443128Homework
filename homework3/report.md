@@ -20,10 +20,8 @@ exp：指數
 2. 使用 Chain<T> 建立 Circular Linked List 和 header node。
 3. 使用 ChainIterator<T> 提供基本 iterator 操作。
 4. 使用 Polynomial 管理 Chain<Term>。
-5. NewTerm() 會依照指數由大到小插入，遇到相同指數時合併係數。
-6. 使用 operator+、operator-、operator* 完成運算。
-7. 使用 Evaluate() 將 x 帶入多項式。
-8. 輸入格式為 n c1 e1 c2 e2 ...。
+5. 使用 Evaluate() 將 x 帶入多項式。
+6. 輸入格式為 n c1 e1 c2 e2 ...。
 
 例如：
 3 5 2 3 1 2 0
