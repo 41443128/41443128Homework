@@ -14,7 +14,6 @@
 4. Append() 新增非零元素，Get() 取得指定位置的數值。
 5. 使用 Available List 回收不用的節點，之後可以重新使用。
 6. 使用運算子多載完成輸入、輸出、加法、減法和乘法，另外實作 Transpose()。
-7. 使用 while 迴圈建立選單，選擇 0 才結束程式。
 
 本程式可以輸入不同大小的矩陣。為了讓程式簡單，假設輸入的矩陣大小符合所選運算的條件，座標合法，且非零元素依照列、欄順序輸入，不重複。
 
@@ -47,7 +46,6 @@ class Matrix {
 private:
     MatrixNode *header, *dimension;
 
-    // Nodes that can be reused.
     struct AvailableList {
         MatrixNode* first = nullptr;
         ~AvailableList() {
@@ -92,20 +90,15 @@ private:
         header->right = header->down = header;
     }
 
-    // Insert nonzero elements in row-major order.
     void Append(int r, int c, int v) {
         if (v == 0)
             return;
         MatrixNode* p = GetNode(r, c, v);
-
-        // right: append to the row-ordered list.
         MatrixNode* q = header;
         while (q->right != header)
             q = q->right;
         p->right = header;
         q->right = p;
-
-        // down: insert in column order.
         q = header;
         while (q->down != header && q->down->col <= c)
             q = q->down;
@@ -113,7 +106,6 @@ private:
         q->down = p;
     }
 
-    // Find a value. An absent node means zero.
     int Get(int r, int c) const {
         for (MatrixNode* p = header->right; p != header; p = p->right)
             if (p->row == r && p->col == c)
@@ -217,7 +209,6 @@ int main() {
     cout << "Input matrix B:\n";
     if (!(cin >> B)) return 0;
     cout << "\nA =\n" << A << "B =\n" << B;
-
     int choice;
     while (true) {
         cout << "\n========== Menu ==========\n";
@@ -228,8 +219,6 @@ int main() {
         cout << "5. Show A and B\n";
         cout << "0. Exit\n";
         cout << "Choose: ";
-        if (!(cin >> choice)) return 0;
-
         if (choice == 1)
             cout << "A + B =\n" << A + B;
         else if (choice == 2)
@@ -264,7 +253,6 @@ int main() {
 - Append()：若數值是 0 就不建立節點，否則將節點加入 right 串列和 down 串列。
 - Get()：走過 right 串列尋找指定的 row、col，如果找不到就回傳 0。
 - Copy Constructor 和 Assignment Operator：複製矩陣大小與每個非零節點，避免兩個矩陣共用資料節點。
-- Destructor：將資料節點、header 和 dimension 放入 Available List。
 - 加法與減法：利用兩層迴圈走過矩陣位置，將相同位置的數值相加或相減。
 - 乘法：使用三層迴圈，將 A 的列與 B 的欄逐項相乘後加總。
 - Transpose()：依照 down 串列取出非零元素，交換 row 和 col，加入新矩陣。
@@ -325,24 +313,6 @@ int main() {
 | 結束 | 0 | 正常結束 | 正常結束 |
 
 另外測試 Copy Constructor、Assignment Operator、自我指定以及相減為零，結果均正確。先前使用不同大小的相容矩陣隨機測試，也確認加減乘法與轉置結果正確。
-
-### 編譯與執行指令
-
-在 homework4 資料夾中執行：
-
-```shell
-$ g++ -std=c++17 -O2 -Wall -Wextra -pedantic src/homework4.cpp -o homework4
-$ ./homework4
-```
-
-例如選擇乘法時，實際程式輸出如下：
-
-```text
-A * B =
-0 6 0
-0 6 0
-0 8 0
-```
 
 ## 5. 效能量測
 
