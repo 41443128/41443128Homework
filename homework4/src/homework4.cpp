@@ -9,8 +9,6 @@ struct MatrixNode {
 class Matrix {
 private:
     MatrixNode *header, *dimension;
-
-    // Nodes that can be reused.
     struct AvailableList {
         MatrixNode* first = nullptr;
         ~AvailableList() {
@@ -22,7 +20,6 @@ private:
         }
     };
     static AvailableList available;
-
     static MatrixNode* GetNode(int r, int c, int v) {
         MatrixNode* p = available.first;
         if (p == nullptr)
@@ -55,20 +52,15 @@ private:
         header->right = header->down = header;
     }
 
-    // Insert nonzero elements in row-major order.
     void Append(int r, int c, int v) {
         if (v == 0)
             return;
         MatrixNode* p = GetNode(r, c, v);
-
-        // right: append to the row-ordered list.
         MatrixNode* q = header;
         while (q->right != header)
             q = q->right;
         p->right = header;
         q->right = p;
-
-        // down: insert in column order.
         q = header;
         while (q->down != header && q->down->col <= c)
             q = q->down;
@@ -76,7 +68,6 @@ private:
         q->down = p;
     }
 
-    // Find a value. An absent node means zero.
     int Get(int r, int c) const {
         for (MatrixNode* p = header->right; p != header; p = p->right)
             if (p->row == r && p->col == c)
@@ -91,11 +82,9 @@ public:
         dimension->right = dimension->down = header;
         header->right = header->down = header;
     }
-
     Matrix(const Matrix& b) : Matrix() {
         *this = b;
     }
-
     Matrix& operator=(const Matrix& b) {
         if (this != &b) {
             Clear();
